@@ -1,53 +1,38 @@
 import Navbar from './components/Navbar';
+import Rail from './components/Rail';
 import Hero from './components/Hero';
 import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import TechStack from './components/TechStack';
+import Work from './components/Work';
+import Stack from './components/Stack';
+import Journey from './components/Journey';
+import Beyond from './components/Beyond';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-// The main application component that renders all sections of the portfolio
 export default function App() {
   return (
-    <div className="bg-gray-950 text-gray-300 font-sans leading-relaxed">
-      {/* The main navigation bar, which handles its own state */}
+    <>
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-ground"
+      >
+        Skip to content
+      </a>
+
       <Navbar />
+      <Rail />
 
-      <main id="app" className="relative">
-        {/* The Hero section, the first section the user sees */}
-        <section id="hero">
-          <Hero />
-        </section>
-
-        {/* The About section with a brief summary */}
-        <section id="about" className="pt-24 sm:pt-32">
-          <About />
-        </section>
-
-        {/* The Experience section */}
-        <section id="experience" className="pt-24 sm:pt-32">
-          <Experience />
-        </section>
-
-        {/* The Projects section */}
-        <section id="projects" className="pt-24 sm:pt-32">
-          <Projects />
-        </section>
-        
-        {/* The new Tech Stack section */}
-        <section id="tech-stack" className="pt-24 sm:pt-32">
-          <TechStack />
-        </section>
-
-        {/* The Contact section */}
-        <section id="contact" className="pt-24 sm:pt-32">
-          <Contact />
-        </section>
+      <main>
+        <Hero />
+        <About />
+        <Work />
+        <Stack />
+        <Journey />
+        <Beyond />
+        <Contact />
       </main>
 
-      {/* The footer with social links and copyright info */}
       <Footer />
-    </div>
+    </>
   );
 }

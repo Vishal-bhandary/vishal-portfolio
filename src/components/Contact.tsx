@@ -1,209 +1,103 @@
-import { useState, useRef } from 'react';
-import { motion, useInView, type Variants } from 'framer-motion';
-import { Mail, Phone, MapPin, Copy, Check } from 'lucide-react';
+import { Mail, Phone, Github, Linkedin, MapPin, ArrowUpRight } from 'lucide-react';
+import { profile } from '../data/profile';
+import { Shell, Reveal, SectionHead } from './ui';
 
-const textVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: "easeOut"
-    }
-  }
-};
-
-const inputVariants: Variants = {
-  hidden: { scale: 0.9, opacity: 0 },
-  visible: { scale: 1, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 10, delay: 0.3 } }
-};
+const channels = [
+  {
+    icon: Mail,
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    external: false,
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/\s/g, '')}`,
+    external: false,
+  },
+  {
+    icon: Linkedin,
+    label: 'LinkedIn',
+    value: '/in/vishal-aryav-bhandary',
+    href: profile.links.linkedin,
+    external: true,
+  },
+  {
+    icon: Github,
+    label: 'GitHub',
+    value: '@Vishal-bhandary',
+    href: profile.links.github,
+    external: true,
+  },
+];
 
 export default function Contact() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [copied, setCopied] = useState<boolean>(false);
-
-  const handleCopy = (text: string) => {
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy text: ', err);
-    }
-  };
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      text: 'vishalswasthi@gmail.com',
-      onClick: () => handleCopy('vishalswasthi@gmail.com'),
-      ariaLabel: 'Copy email address',
-    },
-    {
-      icon: Phone,
-      text: '+91-8310790047',
-      onClick: () => handleCopy('+91-8310790047'),
-      ariaLabel: 'Copy phone number',
-    },
-    {
-      icon: MapPin,
-      text: 'Mangaluru, Karnataka, India',
-      onClick: () => {},
-      ariaLabel: 'Location',
-    },
-  ];
-
   return (
-    <section id="contact" className="min-h-screen flex items-center justify-center pt-24 pb-12 bg-gray-950 text-white overflow-hidden">
-      <motion.div
-        ref={ref}
-        className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl"
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.2 } }
-        }}
-      >
-        {/* Title and wavy lines */}
-        <motion.div
-          className="flex flex-col items-center mb-12 sm:mb-16"
-          variants={textVariants}
-        >
-          <div className="flex items-center gap-2 mb-4">
-            <motion.div
-              className="h-1 w-8 bg-gradient-to-r from-transparent to-blue-400 rounded-full"
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: 1, delay: 0.5 }}
-            />
-            <motion.div
-              className="h-2 w-2 bg-blue-400 rounded-full"
-              animate={isInView ? { scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] } : {}}
-              transition={{ duration: 2, repeat: Infinity }}
-            />
-            <motion.div
-              className="h-1 w-16 bg-gradient-to-r from-blue-400 via-cyan-500 to-sky-500 rounded-full"
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: 1.5, delay: 0.7 }}
-            />
-            <motion.div
-              className="h-2 w-2 bg-cyan-500 rounded-full"
-              animate={isInView ? { scale: [1, 1.3, 1], opacity: [0.7, 1, 0.7] } : {}}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-            />
-            <motion.div
-              className="h-1 w-8 bg-gradient-to-r from-sky-500 to-transparent rounded-full"
-              initial={{ scaleX: 0 }}
-              animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={{ duration: 1, delay: 0.9 }}
-            />
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-sky-500 text-center">
-            Get in Touch
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-gray-400 text-center">
-            I'm always open to new opportunities and collaborations. Feel free to reach out to me!
-          </p>
-        </motion.div>
+    <section id="contact" className="scroll-mt-28 py-24 sm:py-32">
+      <Shell>
+        <SectionHead
+          index="06"
+          eyebrow="Contact"
+          title={
+            <>
+              Got something that needs building,{' '}
+              <span className="voice-written">or hosting?</span>
+            </>
+          }
+          lede="Data and automation work, machine-learning problems, writing commissions, or an event that needs an anchor. Any of it."
+        />
 
-        {/* Contact form and info container */}
-        <div className="flex flex-col lg:flex-row gap-12 bg-gray-800 p-8 rounded-3xl border border-gray-700 shadow-xl shadow-gray-900/50">
-          {/* Contact form */}
-          <motion.div
-            className="flex-1"
-            variants={textVariants}
-          >
-            <h3 className="text-2xl font-semibold mb-6 text-gray-200">Send Me a Message</h3>
-            <form className="space-y-6">
-              <motion.div variants={inputVariants}>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-1">Your Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors duration-300 text-gray-100"
-                />
-              </motion.div>
-              <motion.div variants={inputVariants}>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-1">Your Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors duration-300 text-gray-100"
-                />
-              </motion.div>
-              <motion.div variants={inputVariants}>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-1">Your Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
-                  className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-xl focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none transition-colors duration-300 text-gray-100"
-                />
-              </motion.div>
-              <motion.div variants={inputVariants}>
+        <Reveal>
+          <div className="glass-strong glass-edge overflow-hidden rounded-[2.5rem] p-7 sm:p-12">
+            <a
+              href={`mailto:${profile.email}`}
+              className="group block border-b border-hairline/[var(--hairline-alpha)] pb-10"
+            >
+              <span className="mono text-2xs uppercase tracking-widest text-ink-faint">
+                Start here
+              </span>
+              <span className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <span className="display break-all text-[clamp(1.4rem,4.4vw,3rem)] font-medium leading-none text-ink">
+                  {profile.email}
+                </span>
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-ground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+                  <ArrowUpRight size={20} />
+                </span>
+              </span>
+            </a>
+
+            <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {channels.map(({ icon: Icon, label, value, href, external }) => (
                 <a
-                  href="mailto:vishalswasthi@gmail.com?subject=Portfolio Inquiry from [Your Name]&body=Hi Vishal,%0A%0AI saw your portfolio and wanted to get in touch. My name is [Your Name] and my message is...%0A%0A---%0A%0A(Please replace the bracketed text with your information and write your message above.)"
-                  className="w-full inline-flex justify-center items-center gap-2 px-6 py-3 bg-blue-600 rounded-full font-semibold text-white transition-all duration-300 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+                  key={label}
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  className="group flex items-start gap-3.5"
                 >
-                  <Mail size={20} />
-                  Send Message
+                  <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-iris/10 text-iris transition-colors group-hover:bg-iris group-hover:text-white">
+                    <Icon size={15} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="mono block text-2xs uppercase tracking-widest text-ink-faint">
+                      {label}
+                    </span>
+                    <span className="link-underline mt-1 block break-words text-[0.925rem] font-medium text-ink">
+                      {value}
+                    </span>
+                  </span>
                 </a>
-              </motion.div>
-            </form>
-          </motion.div>
+              ))}
+            </div>
 
-          {/* Contact info side panel */}
-          <motion.div
-            className="flex-1 lg:flex-none lg:w-96 p-8 bg-gray-900 rounded-2xl border border-gray-800"
-            variants={textVariants}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            transition={{ delay: 0.5 }}
-          >
-            <h3 className="text-2xl font-semibold mb-6 text-gray-200">Contact Details</h3>
-            <ul className="space-y-6">
-              {contactInfo.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <motion.li
-                    key={item.text}
-                    className="flex items-center gap-4 group cursor-pointer"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={item.onClick}
-                  >
-                    <div className="p-3 rounded-full bg-gray-800 text-blue-400 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:scale-110">
-                      <Icon size={24} />
-                    </div>
-                    <div>
-                      <span className="block text-gray-300 group-hover:text-white transition-colors duration-300">{item.text}</span>
-                    </div>
-                    {item.text !== 'Mangaluru, Karnataka, India' && (
-                      <motion.div
-                        className="ml-auto text-gray-400 group-hover:text-blue-400 transition-colors duration-300"
-                        animate={copied ? { scale: 1.2 } : { scale: 1 }}
-                      >
-                        {copied ? <Check size={20} /> : <Copy size={20} />}
-                      </motion.div>
-                    )}
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        </div>
-      </motion.div>
+            <p className="mono mt-10 flex items-center gap-2 border-t border-hairline/[var(--hairline-alpha)] pt-6 text-2xs uppercase tracking-widest text-ink-faint">
+              <MapPin size={12} />
+              {profile.location} · usually replies within a day
+            </p>
+          </div>
+        </Reveal>
+      </Shell>
     </section>
   );
 }

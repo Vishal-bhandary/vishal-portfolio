@@ -1,50 +1,127 @@
-# Portfolio
+# Vishal Aryav Bhandary — Portfolio
 
-A sleek, interactive, and futuristic personal portfolio website built using **React.js (Vite)**, **Tailwind CSS**, and **Framer Motion**.  
-The design blends **glassmorphism, gradient accents, and smooth micro-interactions** to create a modern developer portfolio that works beautifully across **desktop, tablet, and mobile**.
+Personal site for Vishal Aryav Bhandary, Project Engineer at All Time Plastics.
 
----
+> I build systems that move data.
+> _I write things that move people._
 
-## ✨ Features
-- ⚡ **Fast & Modern Stack** → React + Vite + Tailwind + Motion  
-- 🎨 **Futuristic UI** → Glass cards, gradient text, 3D/particle effects (optional)  
-- 📱 **Fully Responsive** → Optimized for mobile, tablet, and desktop  
-- 🎬 **Smooth Animations** → Framer Motion scroll reveals & micro-interactions  
-- 🌍 **Cross-Platform** → Looks great everywhere without breaking layouts  
-- 🚀 **Free Hosting** → Deployable on Vercel, Netlify, Cloudflare Pages, or GitHub Pages  
+Built with React 19, Vite, Tailwind CSS and Motion.
 
 ---
 
-## 📂 Sections
-- **Hero** → Name, tagline, and CTA buttons  
-- **About** → Snapshot of who I am and what I do  
-- **Experience** → Timeline of work/learning journey  
-- **Projects** → Case studies with screenshots & tech stack  
-- **Contact** → Call-to-action with form/socials  
+## Editing the content
+
+**Almost everything lives in [`src/data/profile.ts`](src/data/profile.ts).** Projects,
+timeline, stack, awards, contact details and the creative sections all read from
+that one file — you should rarely need to touch a component to change a fact.
+
+Two lines in there are marked `CONFIRM` because they were inferred rather than
+sourced. Check them before deploying:
+
+- `profile.location` — currently Mangaluru
+- the All Time Plastics `period` — currently `Jan 2026 — Present`
+
+### Adding your writing
+
+The **Beyond the code** section renders four strands: anchoring, poetry,
+books, and reading. Each has an `items: []` array — leave it empty and the card
+shows just its description; fill it and a list appears underneath.
+
+```ts
+{
+  icon: Mic,
+  title: 'Anchoring',
+  body: '…',
+  items: ['Annual Day — Srinivas Institute of Technology', 'IEEE technical fest'],
+}
+```
+
+To feature a poem large and centred, fill in `featuredWriting`. The block is
+hidden entirely while `title` or `lines` is empty:
+
+```ts
+export const featuredWriting = {
+  title: 'Ledger',
+  lines: ['first line', 'second line', '', 'after the break'],
+  note: 'Written 2025',
+};
+```
+
+Set `profile.links.notion` and the closing card in that section turns into a
+link to your Notion archive instead of a mail-to.
 
 ---
 
-## 🛠️ Tech Stack
-- [React](https://react.dev/) (with Vite)
-- [Tailwind CSS](https://tailwindcss.com/)  
-- [Framer Motion](https://motion.dev/)  
-- [React Three Fiber (optional)](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction)  
+## Design notes
+
+The palette is sampled from the studio portrait rather than picked from a
+template: violet for the engineering half, terracotta pulled from the brick
+behind him for the writing half, teal from the rim light for data accents. Light
+values are deepened from the raw samples so every accent clears WCAG AA as text.
+
+Three typefaces carry three voices — **Fraunces** the writer, **Plus Jakarta
+Sans** the person, **JetBrains Mono** the engineer.
+
+The signature element is the progress rail on the right edge: it fills as you
+descend and shifts from violet to terracotta at the point where the engineering
+work hands over to the writing.
 
 ---
 
-## 🚀 Deployment
-This project can be hosted **for free** on:
-- [Vercel](https://vercel.com) → plug-and-play for React/Vite  
-- [Netlify](https://www.netlify.com/) → simple git-based deploys  
-- [Cloudflare Pages](https://pages.cloudflare.com/) → global edge performance  
-- [GitHub Pages](https://pages.github.com/) → free static hosting  
+## Regenerating the resume
+
+The PDF the site links to is generated, not hand-edited, so it never drifts from
+the site content. Edit the lists at the top of
+[`scripts/build_resume.py`](scripts/build_resume.py) and run:
+
+```bash
+pip install fpdf2
+python scripts/build_resume.py
+```
+
+It writes `public/Vishal Aryav Bhandary.pdf` and steps the type size down until
+everything fits on a single page.
 
 ---
 
-## 📸 Demo (Screenshots / Live Link)
-👉 [Live Demo Here](#) *(Add once deployed)*  
+## Replacing the photo
+
+```bash
+npm run optimize:photo -- path/to/new-photo.jpg
+```
+
+Resizes to 1000 px wide and re-encodes to roughly 200 KB, writing to
+`src/assets/vishal-hero.jpg`. If the crop sits wrong afterwards, adjust
+`object-[center_18%]` in [`src/components/Hero.tsx`](src/components/Hero.tsx).
 
 ---
 
-## 📄 License
-This project is open source under the [MIT License](LICENSE).  
+## Running it
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on :5173 |
+| `npm run build` | Type-check, then build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint |
+
+Deploys as a static site — Vercel, Netlify, Cloudflare Pages or GitHub Pages all
+work with no configuration.
+
+## Structure
+
+```
+src/
+  data/profile.ts       all content
+  components/
+    ui.tsx              Shell, Reveal, SectionHead, Pill
+    Rail.tsx            the scroll rail
+    Navbar / Hero / About / Work / Stack / Journey / Beyond / Contact / Footer
+  index.css             design tokens, glass system, base styles
+  ThemeProvider.tsx     light/dark, persisted to localStorage
+```
