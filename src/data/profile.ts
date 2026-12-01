@@ -38,7 +38,7 @@ export const thesis = {
 
 export const stats: { value: string; label: string }[] = [
   { value: '8', label: 'Freelance projects delivered' },
-  { value: '14', label: 'Public repositories' },
+  { value: '17', label: 'Public repositories' },
   { value: 'AI & ML', label: 'Engineering degree' },
 ];
 
@@ -98,11 +98,61 @@ export type Project = {
   highlights: string[];
   tech: string[];
   repo?: string;
+  /** A deployed build anyone can open. Takes the card's click over `repo`. */
+  live?: string;
   /** Set for client work that has no public repository. */
   privateWork?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    title: 'Mentor — AI exam prep product',
+    track: 'Product',
+    period: '2026',
+    summary:
+      'A working UPSC Civil Services prep product: ten screens, a daily plan sized to the hours you actually have, spaced revision, and Mains answers marked against a published rubric. The mentor retrieves from a written knowledge base rather than generating, so it cites its sources and refuses what it does not know.',
+    highlights: [
+      'Retrieval mentor over 20 written-up topics: eight intents, sources on every reply, and a refusal path instead of a confident guess',
+      'SM-2 spaced repetition and a plan that shrinks rather than accumulating a backlog',
+      'Typed analytics contract of 34 events, with the PostHog SDK kept out of the first-paint path',
+      'Three gated test suites in CI — data consistency, mentor routing, scorer calibration — any of which fails the build',
+    ],
+    tech: ['React', 'TypeScript', 'Vite', 'PostHog', 'GitHub Actions'],
+    repo: 'https://github.com/Vishal-bhandary/ai-exam-mentor',
+    live: 'https://vishal-bhandary.github.io/ai-exam-mentor/',
+  },
+  {
+    title: 'Mentor analytics — funnel and experiment teardown',
+    track: 'Data',
+    period: '2026',
+    summary:
+      'Where learners fall out of that product and what happened when I tried to fix it. 168,347 simulated events through DuckDB and HogQL. The biggest leak was not onboarding — it was the first Mains answer, at a 26.7% drop.',
+    highlights: [
+      'Found the real leak: first-answer completion ranges from 38.7% to 71.9% on the same mechanic, a 33-point spread',
+      'Ran the fix as an experiment and decided not to ship: +7.0pp observed against a 25.1pp minimum detectable effect',
+      'Stopping condition written before the data came in, so the readout could not be rationalised after the fact',
+      'Byte-identical regeneration from a fixed seed, asserted in CI — results can never come from a generator no longer in the repo',
+    ],
+    tech: ['Python', 'DuckDB', 'SQL', 'HogQL', 'PostHog'],
+    repo: 'https://github.com/Vishal-bhandary/mentor-analytics',
+    live: 'https://vishal-bhandary.github.io/mentor-analytics/',
+  },
+  {
+    title: 'Can an LLM mark an exam answer?',
+    track: 'AI & Vision',
+    period: '2026',
+    summary:
+      'A measurement study behind that product\u2019s scoring engine. 40 constructed answers, 8 Mains questions, 4 engines. The finding: a language model with a naive prompt marks worse than 200 lines of string matching, and the gap is bought by the prompt rather than the model.',
+    highlights: [
+      'Naive prompt scores MAE 2.54 against the lexical baseline\u2019s 2.26 — worse, and more expensive',
+      'It ranks keyword-stuffed answers above substantively good ones on 8 of 8 questions',
+      'One prompt rule moves that band from +2.81 to \u22121.19 marks; MAE falls 77% with the model held constant',
+      'Reference scores derived from each answer\u2019s construction spec rather than rated, which sidesteps the single-rater objection',
+    ],
+    tech: ['Python', 'Claude API', 'Pydantic', 'Statistics', 'QWK'],
+    repo: 'https://github.com/Vishal-bhandary/llm-answer-eval',
+    live: 'https://vishal-bhandary.github.io/llm-answer-eval/',
+  },
   {
     title: 'SQL Data Warehouse',
     track: 'Data',

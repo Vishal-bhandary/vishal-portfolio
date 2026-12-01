@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Github, Lock } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Lock } from 'lucide-react';
 import { capabilities, projects, tracks, profile, type Track } from '../data/profile';
 import { Shell, Reveal, SectionHead, Pill } from './ui';
 
@@ -112,9 +112,9 @@ export default function Work() {
                 </div>
 
                 <h4 className="mt-5 text-2xl leading-tight">
-                  {p.repo ? (
+                  {(p.live ?? p.repo) ? (
                     <a
-                      href={p.repo}
+                      href={p.live ?? p.repo}
                       target="_blank"
                       rel="noreferrer"
                       className="link-underline"
@@ -150,15 +150,42 @@ export default function Work() {
                   ))}
                 </div>
 
-                {p.repo && (
-                  <span className="mono mt-6 inline-flex items-center gap-1.5 border-t border-hairline/[var(--hairline-alpha)] pt-4 text-2xs uppercase tracking-widest text-ink-faint transition-colors group-hover:text-iris">
-                    <Github size={12} />
-                    Read the code
-                    <ArrowUpRight
-                      size={12}
-                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </span>
+                {(p.live || p.repo) && (
+                  <div className="mono mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline/[var(--hairline-alpha)] pt-4 text-2xs uppercase tracking-widest">
+                    {p.live && (
+                      <span className="inline-flex items-center gap-1.5 text-ink-faint transition-colors group-hover:text-iris">
+                        <ExternalLink size={12} />
+                        Open it
+                        <ArrowUpRight
+                          size={12}
+                          className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                    )}
+                    {p.repo &&
+                      (p.live ? (
+                        /* The card-wide overlay points at the live build, so the
+                           repo needs its own stacking context to stay clickable. */
+                        <a
+                          href={p.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="relative z-10 inline-flex items-center gap-1.5 text-ink-faint transition-colors hover:text-iris"
+                        >
+                          <Github size={12} />
+                          Read the code
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-ink-faint transition-colors group-hover:text-iris">
+                          <Github size={12} />
+                          Read the code
+                          <ArrowUpRight
+                            size={12}
+                            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
+                        </span>
+                      ))}
+                  </div>
                 )}
 
                 {p.privateWork && (
@@ -184,7 +211,7 @@ export default function Work() {
                 Everything else
               </p>
               <p className="mt-1.5 text-base font-medium text-ink sm:text-lg">
-                Fourteen repositories on GitHub: warehouses, notebooks, and a few
+                Seventeen repositories on GitHub: warehouses, notebooks, and a few
                 experiments.
               </p>
             </div>

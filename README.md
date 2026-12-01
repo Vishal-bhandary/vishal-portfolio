@@ -15,6 +15,22 @@ Built with React 19, Vite, Tailwind CSS and Motion.
 timeline, stack, awards, contact details and the creative sections all read from
 that one file — you should rarely need to touch a component to change a fact.
 
+### Project links
+
+A project takes `repo` for its source and `live` for a deployed build. When both
+are present the whole card opens the live build — that is the thing a reader
+should see first — and `Read the code` becomes its own link stacked above the
+card-wide overlay. With only `repo`, the card behaves as it always did. Client
+work with neither sets `privateWork: true` instead.
+
+```ts
+{
+  title: '…',
+  repo: 'https://github.com/Vishal-bhandary/…',
+  live: 'https://vishal-bhandary.github.io/…/',
+}
+```
+
 Two lines in there are marked `CONFIRM` because they were inferred rather than
 sourced. Check them before deploying:
 
