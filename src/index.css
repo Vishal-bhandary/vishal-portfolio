@@ -110,7 +110,19 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+  }
+
+  /*
+   * `overflow-x: hidden` on body alone does not hold: the viewport inherits
+   * its overflow from html, body becomes the scroll container, and
+   * documentElement.scrollWidth still exceeds clientWidth — the page scrolls
+   * sideways anyway. `clip` on both actually clips, and unlike `hidden` it
+   * creates no scroll container, so the fixed navbar and the scroll rail are
+   * unaffected.
+   */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   /* The atmosphere the glass refracts. Fixed, so panels always have

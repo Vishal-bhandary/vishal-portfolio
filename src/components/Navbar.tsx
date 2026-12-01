@@ -42,7 +42,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="mx-auto hidden items-center gap-1 md:flex">
+        <div className="mx-auto hidden items-center gap-1 lg:flex">
           {sections.map((s) => (
             <a
               key={s.id}
@@ -54,7 +54,7 @@ export default function Navbar() {
           ))}
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+        <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
           <button
             type="button"
             onClick={toggleTheme}
@@ -77,7 +77,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-ink/[0.05] md:hidden"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-ink/[0.05] lg:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -91,7 +91,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-strong glass-edge mx-auto mt-2 max-w-shell overflow-hidden rounded-3xl p-2 md:hidden"
+            className="glass-strong glass-edge mx-auto mt-2 max-w-shell overflow-hidden rounded-3xl p-2 lg:hidden"
           >
             {sections.map((s) => (
               <a

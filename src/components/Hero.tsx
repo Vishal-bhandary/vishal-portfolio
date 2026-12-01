@@ -14,8 +14,11 @@ export default function Hero() {
     transition: { duration: 0.7, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] as const },
   });
 
+  // `overflow-x-clip`: the portrait's colour bleed is `-inset-8`, so it reaches
+  // 32px past its column on each side and widens the document on a phone. It is
+  // decorative, and past the viewport edge it is invisible regardless.
   return (
-    <section id="top" className="relative pt-28 sm:pt-32 lg:pt-36">
+    <section id="top" className="relative overflow-x-clip pt-28 sm:pt-32 lg:pt-36">
       <Shell>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* ---------------------------- thesis ---------------------------- */}
